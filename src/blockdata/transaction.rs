@@ -1100,8 +1100,7 @@ impl crate::consensus::encode::Encodable for Transaction {
 #[cfg(test)]
 mod tests {
     use curve25519_dalek::Scalar;
-    use rand::RngCore;
-    use rand::rngs::OsRng;
+    use rand::{TryRng, rngs::SysRng};
     use std::str::FromStr;
 
     use super::{ExtraField, KeyImage, RawExtraField, Transaction, TransactionPrefix};
@@ -1852,15 +1851,15 @@ mod tests {
         );
     }
 
-    fn random_hash(csprng: &mut OsRng) -> Hash {
+    fn random_hash(csprng: &mut SysRng) -> Hash {
         let mut scalar_bytes = [0u8; 64];
-        csprng.fill_bytes(&mut scalar_bytes);
+        csprng.try_fill_bytes(&mut scalar_bytes).unwrap();
         Hash::new(Scalar::from_bytes_mod_order_wide(&scalar_bytes).as_bytes())
     }
 
     #[test]
     fn merge_mining_sub_field_depth_happy_path() {
-        let mut csprng = OsRng;
+        let mut csprng = SysRng;
 
         // Encodable and Decodable: `0` and `1`
         let hash_1 = random_hash(&mut csprng);
@@ -1900,7 +1899,7 @@ mod tests {
 
     #[test]
     fn merge_mining_sub_field_detectable_errors() {
-        let mut csprng = OsRng;
+        let mut csprng = SysRng;
 
         let extra_field = ExtraField(vec![SubField::MergeMining(
             VarInt(5),
