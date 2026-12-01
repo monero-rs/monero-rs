@@ -26,7 +26,7 @@ fuzzing = []
 
 [dependencies]
 base58-monero = "2.1.0"
-curve25519-dalek = { version = "4" }
+curve25519-dalek = { version = "5" }
 fixed-hash = { version = "0.8", default-features = false }
 hex = "0.4.3"
 hex-literal = "1.1.0"
