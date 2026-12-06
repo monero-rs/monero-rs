@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated `curve25519-dalek` dependency to version 5.
+
 ## [0.22.0] - 2026-07-13
 
 ### Changed
