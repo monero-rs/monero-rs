@@ -18,6 +18,9 @@ Supports (or should support)
 - Transaction owned output detection and amount recovery with view keypair
 - Serde support on most structures with feature `serde`
 
+> [!WARNING]
+> This library is no longer under active development. A drop-in replacement is currently being built on top of `monero-oxide`. For further details, see issue [monero-rs#235](https://github.com/monero-rs/monero-rs/issues/235).
+
 ## Documentation
 
 Currently can be found on [docs.rs/monero](https://docs.rs/monero). Patches to add usage examples and to expand on existing docs would be extremely appreciated.
