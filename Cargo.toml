@@ -27,7 +27,7 @@ fuzzing = []
 [dependencies]
 base58-monero = "2.1.0"
 curve25519-dalek = { version = "5" }
-fixed-hash = { version = "0.8", default-features = false }
+fixed-hash = { package = "monero-fixed-hash", git = "https://github.com/silverpill/fixed-hash", rev = "fdead815246a25d2f5ec679fcf7f0ad3eb9eb458", default-features = false }
 hex = "0.4.3"
 hex-literal = "1.1.0"
 sealed = "0.6"
